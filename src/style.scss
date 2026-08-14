@@ -1,0 +1,538 @@
+$primary-color: #0066cc;
+$secondary-color: #0052a3;
+$accent-color: #00b4d8;
+$success-color: #00d9ff;
+$error-color: #ff6b6b;
+$dark-bg: #0a0e27;
+$card-bg: #0f1a3a;
+$input-bg: #1a2850;
+$text-primary: #e0f2fe;
+$text-secondary: #94c7dc;
+$border-color: #003d7a;
+$shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+$font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-mono: 'Courier New', monospace;
+
+$breakpoint-tablet: 768px;
+$breakpoint-mobile: 480px;
+
+@mixin gradient-bg($start-color, $end-color) {
+  background: linear-gradient(135deg, $start-color 0%, $end-color 100%);
+}
+
+@mixin gradient-text($start-color, $end-color, $end-color2: null) {
+  @if $end-color2 {
+    background: linear-gradient(135deg, $start-color, $end-color, $end-color2);
+  } @else {
+    background: linear-gradient(135deg, $start-color, $end-color);
+  }
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin box-shadow($shadow: $shadow) {
+  box-shadow: $shadow;
+}
+
+@mixin smooth-transition($property: all, $duration: 0.3s) {
+  transition: $property $duration cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'tablet' {
+    @media (max-width: $breakpoint-tablet) {
+      @content;
+    }
+  } @else if $breakpoint == 'mobile' {
+    @media (max-width: $breakpoint-mobile) {
+      @content;
+    }
+  }
+}
+
+@mixin animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: $font-main;
+  @include gradient-bg($dark-bg, #1a1f35);
+  color: $text-primary;
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+
+  &::before {
+    content: '';
+    @include animated-background;
+    background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  }
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: slideDown 0.6s ease-out;
+
+  h1 {
+    font-size: 3.5rem;
+    @include gradient-text($primary-color, $accent-color, $secondary-color);
+    margin-bottom: 10px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: $text-secondary;
+  margin-bottom: 20px;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.input-section {
+  animation: slideUp 0.6s ease-out 0.1s both;
+}
+
+.formula-box {
+  @include gradient-bg(rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: $primary-color;
+  }
+
+  .formula {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: $accent-color;
+    font-family: $font-mono;
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+.input-container {
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  @include box-shadow;
+
+  @include respond-to('mobile') {
+    padding: 20px;
+  }
+}
+
+.input-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-primary;
+    @include smooth-transition;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 16px;
+    background: $input-bg;
+    border: 2px solid $border-color;
+    border-radius: 8px;
+    color: $text-primary;
+    font-size: 1rem;
+    @include smooth-transition;
+    font-weight: 500;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      background: rgba(99, 102, 241, 0.05);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      transform: translateY(-2px);
+    }
+
+    &::placeholder {
+      color: $text-secondary;
+    }
+  }
+}
+
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  @include smooth-transition;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  @include flex-center;
+  gap: 8px;
+}
+
+.btn-primary {
+  @include gradient-bg($primary-color, $secondary-color);
+  color: white;
+  @include box-shadow(0 10px 30px rgba(99, 102, 241, 0.3));
+
+  &:hover {
+    transform: translateY(-3px);
+    @include box-shadow(0 15px 40px rgba(99, 102, 241, 0.4));
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-secondary {
+  @include gradient-bg(rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+  color: $primary-color;
+  border: 1px solid $border-color;
+  margin-top: 20px;
+  font-size: 0.95rem;
+
+  &:hover {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3));
+    transform: translateY(-2px);
+  }
+}
+
+.results-section {
+  animation: slideUp 0.6s ease-out 0.2s both;
+}
+
+.result-card {
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  @include box-shadow;
+
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: $primary-color;
+  }
+}
+
+.stat-box {
+  @include gradient-bg(rgba(16, 185, 129, 0.1), rgba(99, 102, 241, 0.1));
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+
+  .stat-label {
+    font-size: 0.95rem;
+    color: $text-secondary;
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 3rem;
+    font-weight: bold;
+    @include gradient-text($success-color, $primary-color);
+
+    @include respond-to('tablet') {
+      font-size: 2rem;
+    }
+
+    @include respond-to('mobile') {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.description-box {
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 4px solid $primary-color;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+
+  p {
+    font-size: 0.95rem;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.combinations-container {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid $border-color;
+  animation: slideDown 0.5s ease-out;
+
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: $secondary-color;
+  }
+}
+
+.combinations-list-container {
+  margin-top: 20px;
+  border-top: 1px solid $border-color;
+  padding-top: 16px;
+}
+
+.combinations-numbered-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.combination-row {
+  background: rgba(0, 180, 216, 0.08);
+  border: 1px solid rgba(0, 180, 216, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: $text-primary;
+  font-family: $font-mono;
+}
+
+.error-section {
+  animation: slideUp 0.6s ease-out;
+}
+
+.error-box {
+  @include gradient-bg(rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+  border: 1px solid $error-color;
+  border-radius: 8px;
+  padding: 15px;
+  color: #fca5a5;
+
+  #error-message {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.info-section {
+  @include gradient-bg(rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  animation: slideUp 0.6s ease-out 0.3s both;
+
+  h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: $secondary-color;
+  }
+
+  ul {
+    list-style: none;
+
+    li {
+      margin-bottom: 10px;
+      padding-left: 25px;
+      position: relative;
+      color: $text-secondary;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: $success-color;
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@include respond-to('tablet') {
+  .header h1 {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .formula {
+    font-size: 1.3rem;
+  }
+
+  .formula-main {
+    font-size: 1.8rem;
+  }
+
+  .combinations-numbered-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@include respond-to('mobile') {
+  .container {
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .formula {
+    font-size: 1.1rem;
+    overflow-x: auto;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .formula-display {
+    padding: 20px 15px;
+  }
+
+  .formula-main {
+    font-size: 1.3rem;
+  }
+
+  .formula-expanded {
+    font-size: 0.95rem;
+  }
+
+  .combinations-numbered-list {
+    grid-template-columns: 1fr;
+  }
+
+  .combination-row {
+    padding: 10px 12px;
+  }
+}
+
+
+.calculation-steps {
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.1), rgba(0, 102, 204, 0.1));
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  animation: slideUp 0.5s ease-out;
+
+  h3 {
+    font-size: 1.1rem;
+    color: $accent-color;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+
+  #calculation-details {
+    font-family: $font-mono;
+    font-size: 0.95rem;
+    color: $text-primary;
+    line-height: 1.8;
+
+    strong {
+      color: $accent-color;
+      font-weight: 700;
+    }
+  }
+}

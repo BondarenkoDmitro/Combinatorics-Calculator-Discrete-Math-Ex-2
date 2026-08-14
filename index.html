@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Комбінаторика - Сполучення</title>
+    <link rel="stylesheet" href="./src/style.scss" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🔢 Калькулятор Сполучень</h1>
+        <p class="subtitle">Розраховує кількість сполучень без повторень C(n,k) = n! / (k! × (n−k)!)</p>
+      </div>
+
+      <div class="main-content">
+        <div class="input-section">
+          <div class="formula-box">
+            <h2>Формула</h2>
+            <p class="formula">C(n,k) = n! / (k! × (n−k)!)</p>
+          </div>
+
+          <div class="input-container">
+            <div class="input-group">
+              <label for="n-input">Введіть n (макс. елементів):</label>
+              <input
+                type="number"
+                id="n-input"
+                min="0"
+                max="20"
+                value="5"
+                placeholder="Введіть n"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="k-input">Введіть k (кількість вибору):</label>
+              <input
+                type="number"
+                id="k-input"
+                min="0"
+                max="20"
+                value="3"
+                placeholder="Введіть k"
+              />
+            </div>
+
+            <button id="calculate-btn" class="btn-primary">
+              <span>📊 Розрахувати</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="results-section" id="results-section" style="display: none;">
+          <div class="result-card">
+            <h2>📈 Результати</h2>
+
+            <div class="calculation-steps" id="calculation-steps" style="display: none;">
+              <h3>Розраховуємо:</h3>
+              <div id="calculation-details"></div>
+            </div>
+
+            <div class="stat-box">
+              <p class="stat-label">Кількість сполучень:</p>
+              <p class="stat-value" id="result-count">0</p>
+            </div>
+
+            <button id="show-combinations-btn" class="btn-secondary">
+              ✨ Показати всі сполучення
+            </button>
+
+            <div id="combinations-list" style="display: none;" class="combinations-list-container">
+              <h3>
+                📋 Усі сполучення
+                <span class="count-badge" id="total-combinations">0</span>
+              </h3>
+              <div id="combinations-grid" class="combinations-numbered-list"></div>
+              <div class="combinations-count">
+                <div class="count-text">
+                  Всього: <span class="count-number" id="final-count">0</span> комбінацій
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-section" id="error-section" style="display: none;">
+          <div class="error-box">
+            <p id="error-message"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3>ℹ️ Інформація</h3>
+        <ul>
+          <li><strong>n</strong> - кількість всіх елементів у множині</li>
+          <li><strong>k</strong> - кількість елементів, які ми вибираємо</li>
+          <li>Сполучення - це набір елементів, де порядок не важливий</li>
+          <li>Приклад: для {1,2,3} сполучення {1,2} та {2,1} - це одне й те саме</li>
+        </ul>
+      </div>
+    </div>
+
+    <script type="module" src="./src/combinations.js"></script>
+  </body>
+</html>
